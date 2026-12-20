@@ -1,0 +1,249 @@
+{
+  "publishedAt": "2026-12-15T10:33:02.017Z",
+  "selection": {
+    "3d-collection": [
+      "3d-43",
+      "3d-47",
+      "3d-51",
+      "3d-27",
+      "3d-58",
+      "3d-75",
+      "3d-81",
+      "3d-80",
+      "3d-72",
+      "3d-78"
+    ],
+    "glossy-series": [
+      "oxted-pearl-glossy-series",
+      "marvel-charcoal-glossy-series",
+      "marvel-blue-glossy-series",
+      "marvel-choco-glossy-series",
+      "sedar-natural-glossy-series",
+      "opera-natural-glossy-series",
+      "nexa-brown-glossy-series",
+      "rich-rose-glossy-series",
+      "roman-mud-glossy-series",
+      "river-blue-glossy-series"
+    ],
+    "inky-glossy": [
+      "adari-glossy",
+      "moris-lust-glossy",
+      "moris-mix-glossy",
+      "negro-sez-glossy",
+      "negro-bronz-glossy",
+      "eistolli-neum-glossy",
+      "optical-mix-glossy",
+      "hustle-yellow-glossy",
+      "rossil-marfila-glossy",
+      "limstone-green-glossy"
+    ],
+    "large-format": [
+      "almond-green-lf",
+      "aquamarina-lf",
+      "breccia-aurora-lf",
+      "osiris-grey-lf",
+      "aiken-grey-lf",
+      "apex-natural-lf",
+      "berkane-beige-lf",
+      "devil-ash-lf",
+      "eden-light-lf",
+      "troyal-gris-lf"
+    ],
+    "matt": [
+      "apolo-mud-matt",
+      "calypso-rio-matt",
+      "alexa-grey-dark-matt",
+      "butter-bronze-matt",
+      "arich-gris-matt",
+      "candy-ocean-matt",
+      "cemento-white-matt",
+      "almira-gris-matt",
+      "arina-brown-matt",
+      "champina-sky-matt"
+    ],
+    "matt-decore": [
+      "alicante-almond-decore",
+      "amora-decore",
+      "ethnic-decore",
+      "prisma-decore",
+      "lithos-amber-circle-decore",
+      "aden-decore",
+      "starlet-decore",
+      "authentic-laster-decore",
+      "derby-musterd-decore",
+      "amur-grey-decore"
+    ],
+    "polished-60x60": [
+      "carrara-white-marble-polished",
+      "champion-brown-polished",
+      "onyx-river-gold-polished",
+      "onyx-brilliant-silver-polished",
+      "onyxi-azul-polished",
+      "breccia-gold-polished",
+      "china-mozek-polished",
+      "french-copper-polished",
+      "marrazi-grande-blue-polished",
+      "vecchiano-grey-polished"
+    ],
+    "wooden-series": [
+      "fame-beige-wood",
+      "gleam-coal-wood",
+      "insignia-brown-wood",
+      "fantasia-beige-wood",
+      "boxey-mix-wood",
+      "nova-wenge-wood",
+      "optima-silver-wood",
+      "luxuria-natural-wood",
+      "myriad-coal-wood",
+      "zitto-natural-wood"
+    ],
+    "cotto-300": [
+      "cotto-terracotta",
+      "cotto-beige",
+      "cotto-ocean-green",
+      "cotto-blue",
+      "cotto-steel-grey",
+      "cotto-charcoal",
+      "cotto-bianco",
+      "cotto-m-yellow",
+      "cotto-mocha",
+      "cotto-holiday"
+    ],
+    "moroccan-300": [
+      "moroccan-m-10001",
+      "moroccan-m-10002",
+      "moroccan-m-10003",
+      "moroccan-m-10019",
+      "moroccan-m-10021",
+      "moroccan-m-10111",
+      "moroccan-m-10167",
+      "moroccan-m-10203",
+      "moroccan-m-10221",
+      "moroccan-m-10301"
+    ],
+    "swimming-pool-300": [
+      "swimming-pool-dolphin",
+      "swimming-pool-sp-1",
+      "swimming-pool-sp-12",
+      "swimming-pool-sp-21",
+      "swimming-pool-sp-22",
+      "swimming-pool-sp-29",
+      "swimming-pool-sp-30",
+      "swimming-pool-sp-41-slate-stone",
+      "swimming-pool-sp-51-bali-stone",
+      "swimming-pool-sp-53-sukabumi-green"
+    ],
+    "interstone-300": [
+      "interstone-african-slate",
+      "interstone-cotto-indiana",
+      "interstone-marmo-valencia",
+      "interstone-piedra-viva",
+      "interstone-roman-earth",
+      "interstone-spanish-moca"
+    ],
+    "subway-300": [
+      "subway-skt-1",
+      "subway-skt-2",
+      "subway-skt-3",
+      "subway-skt-4",
+      "subway-skt-6",
+      "subway-skt-7",
+      "subway-skt-27",
+      "subway-skt-29",
+      "subway-skt-77",
+      "subway-skt-79"
+    ],
+    "athangudi-300": [
+      "petal-red",
+      "petal-yellow",
+      "petal-blue",
+      "petal-grey",
+      "royal-octagon",
+      "unity-flora",
+      "blossom-grey",
+      "palace-ocean",
+      "heritage-verde",
+      "imperial-courtyard"
+    ],
+    "cool-roof-300": [
+      "cool-roof-cr-11-alaska-white",
+      "cool-roof-cr-12-sparkle-white",
+      "cool-roof-cr-13-cubic-white",
+      "cool-roof-cr-14-cubic-blue",
+      "cool-roof-cr-15-cubic-multi"
+    ],
+    "rock-300": [
+      "rock-r-1-white",
+      "rock-r-3-dark-grey",
+      "rock-r-4-black",
+      "rock-r-5-beige",
+      "rock-r-6-coffee",
+      "rock-r-2-light-grey",
+      "rock-r-7-verde",
+      "rock-r-8-blue",
+      "rock-r-9-magenta"
+    ],
+    "jewel-300": [
+      "jewel-j-1-bianco",
+      "jewel-j-7-azul",
+      "jewel-j-2-blend",
+      "jewel-j-9-choco",
+      "jewel-j-5-amber",
+      "jewel-j-12-grigio",
+      "jewel-j-11-black-berry",
+      "jewel-j-8-cotto",
+      "jewel-j-15-leaf",
+      "jewel-j-16-aqua"
+    ],
+    "regalia-300": [
+      "regalia-terra-dg-341",
+      "regalia-cream-dg-342",
+      "regalia-grey-dg-343",
+      "regalia-azul-dg-344",
+      "regalia-cotto-dg-345"
+    ],
+    "digital-rustic-300": [
+      "digital-rustic-dg-3",
+      "digital-rustic-dg-4",
+      "digital-rustic-dg-22",
+      "digital-rustic-dg-41",
+      "digital-rustic-dg-43",
+      "digital-rustic-dg-62",
+      "digital-rustic-dg-301",
+      "digital-rustic-dg-132",
+      "digital-rustic-dg-181",
+      "digital-rustic-dg-151-misty-cotto"
+    ],
+    "prime-terrazzo-300": [
+      "prime-terrazzo-pt-101",
+      "prime-terrazzo-pt-102",
+      "prime-terrazzo-pt-103",
+      "prime-terrazzo-pt-104",
+      "prime-terrazzo-pt-105",
+      "prime-terrazzo-pt-106",
+      "prime-terrazzo-pt-107"
+    ],
+    "inlay-300": [
+      "inlay-in-101",
+      "inlay-in-102",
+      "inlay-in-103",
+      "inlay-in-104",
+      "inlay-in-105",
+      "inlay-in-106",
+      "inlay-in-107",
+      "inlay-in-108"
+    ],
+    "plain-antiskid-300": [
+      "running-plain-white-100",
+      "running-plain-ivory-200",
+      "running-plain-sky-blue-400",
+      "special-plain-a-blue-700",
+      "special-plain-terracotta-800",
+      "special-plain-magenta-1100",
+      "special-plain-black-1200",
+      "running-anti-skid-grey-351",
+      "special-anti-skid-terracotta-851",
+      "copper-cloudy"
+    ]
+  }
+}

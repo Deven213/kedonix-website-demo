@@ -1,0 +1,514 @@
+@import "tailwindcss";
+
+/*
+ * KEDONIX "Forest Mineral" brand palette (approved).
+ * The eight brand colours are the only hues; the few extra values below are tints/shades of them
+ * (marked "derived") needed for borders, image wells and WCAG-AA text contrast.
+ *
+ * Contrast rules (measured):
+ *  · Champagne Gold is never small text on light surfaces (2.1:1) — use it for buttons, rules,
+ *    dots and text on Deep Forest (6.3:1).
+ *  · Muted Text #A8B2AC is for dark surfaces only (6.5:1 on forest); on light surfaces use the
+ *    derived muted #59625D (5.8:1).
+ *  · Mineral Green carries labels and links on light surfaces (7.0:1).
+ */
+:root {
+  /* — Approved palette — */
+  --kx-forest: #1e2e28; /* Deep Forest Green — primary brand background */
+  --kx-mineral: #335b52; /* Mineral Green — secondary sections, accents, links on light */
+  --kx-gold: #c9a86b; /* Champagne Gold — primary CTA, highlights */
+  --kx-porcelain: #e8f1ed; /* Soft Porcelain — light sections, text on dark */
+  --kx-warm-white: #f7f6f2; /* Warm White — main light surface */
+  --kx-white: #ffffff; /* Pure White — product cards, forms */
+  --kx-text: #202421; /* Dark Text — text on light */
+  --kx-muted-dark: #a8b2ac; /* Muted Text — secondary text on dark */
+
+  /* — Derived (tints / shades of the palette) — */
+  --kx-gold-dark: #b8955a; /* primary button hover (slightly darker champagne) */
+  --kx-gold-deep: #7a5f2e; /* gold-family text on light surfaces (5.5:1) */
+  --kx-gold-soft: #f3ecdd; /* gold-tinted badge background */
+  --kx-forest-deep: #17241f; /* top bar, footer base */
+  --kx-muted-light: #59625d; /* Dark Text tint — secondary text on light (5.8:1) */
+  --kx-mineral-light: #9cc3b6; /* Mineral tint — accents on forest (7.4:1) */
+  --kx-well: #f0f2ee; /* image well behind tiles: neutral enough for white and dark tiles */
+  --kx-line: #dde4e0; /* dividers, card borders */
+  --kx-line-strong: #c3cec8; /* hover borders, timeline */
+  --kx-field: #7c8882; /* form-control borders (3.4:1) */
+  --kx-line-dark: rgb(232 241 237 / 0.14); /* dividers on forest */
+
+  /* Feedback */
+  --kx-error: #a2432f;
+  --kx-error-soft: #f6e9e5;
+  --kx-error-on-dark: #e8a08f;
+
+  --font-heading: var(--font-lora), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --header-h: 76px;
+}
+
+/* Semantic tokens — components only use these */
+@theme inline {
+  --color-bg: var(--kx-warm-white);
+  --color-bg-alt: var(--kx-porcelain);
+  --color-surface: var(--kx-white);
+  --color-well: var(--kx-well);
+  --color-line: var(--kx-line);
+  --color-line-strong: var(--kx-line-strong);
+  --color-field: var(--kx-field);
+  --color-ink: var(--kx-forest); /* headings, primary UI on light */
+  --color-body: var(--kx-text);
+  --color-muted: var(--kx-muted-light);
+  --color-stone: var(--kx-muted-dark); /* decorative only on light */
+  --color-accent: var(--kx-mineral); /* eyebrows, links, active states on light */
+  --color-accent-dark: var(--kx-forest);
+  --color-accent-soft: var(--kx-porcelain);
+  --color-gold: var(--kx-gold);
+  --color-gold-dark: var(--kx-gold-dark);
+  --color-gold-deep: var(--kx-gold-deep);
+  --color-gold-soft: var(--kx-gold-soft);
+  --color-brass: var(--kx-gold); /* accent on dark surfaces */
+  --color-mineral: var(--kx-mineral);
+  --color-mineral-soft: var(--kx-porcelain);
+  /* Wooden Series accent (UI only — never applied to product photography) */
+  --color-wood: #a8794e;
+  --color-wood-soft: #f1e7da;
+  --color-wood-deep: #6e4a2c;
+  --color-mineral-light: var(--kx-mineral-light);
+  --color-dark: var(--kx-forest); /* dark sections */
+  --color-dark-2: var(--kx-mineral); /* raised / secondary dark */
+  --color-night: var(--kx-forest-deep);
+  --color-on-dark: var(--kx-porcelain);
+  --color-on-dark-muted: var(--kx-muted-dark);
+  --color-line-dark: var(--kx-line-dark);
+  --color-success: var(--kx-mineral);
+  --color-error: var(--kx-error);
+  --color-error-soft: var(--kx-error-soft);
+  --color-error-on-dark: var(--kx-error-on-dark);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
+  --shadow-soft: 0 1px 2px rgb(30 46 40 / 0.05), 0 10px 28px -16px rgb(30 46 40 / 0.16);
+  --shadow-lift: 0 2px 6px rgb(30 46 40 / 0.06), 0 28px 56px -28px rgb(30 46 40 / 0.32);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 8px);
+  /* closed header dropdowns rest off-screen until positioned; clip (unlike hidden) keeps the sticky header working */
+  overflow-x: clip;
+}
+
+/* Body text: Plus Jakarta Sans 16px / 400 / 1.7 */
+body {
+  background: var(--color-bg);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* In the base layer so utility classes (e.g. text-white on dark sections) still win */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+  }
+}
+
+::selection {
+  background: var(--kx-gold-soft);
+  color: var(--color-ink);
+}
+
+/* Visible keyboard focus everywhere, invisible for mouse users:
+   Mineral Green on light surfaces, Champagne Gold inside dark ones */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.surface-dark :focus-visible {
+  outline-color: var(--kx-gold);
+}
+
+/* Export header: Deep Forest easing into Mineral Green, with faint 600×1200 tile-joint lines
+   (a nod to large-format ceramics). Kept very low contrast so text stays crisp. */
+.header-surface {
+  background-color: var(--kx-forest);
+  background-image:
+    linear-gradient(90deg, rgb(232 241 237 / 0.035) 1px, transparent 1px),
+    linear-gradient(100deg, var(--kx-forest) 0%, var(--kx-forest) 50%, color-mix(in oklab, var(--kx-mineral) 55%, var(--kx-forest)) 100%);
+  background-size: 120px 100%, 100% 100%;
+  background-position: -1px 0, 0 0;
+}
+
+/* Dark brand surface: forest background, porcelain text, gold focus. In the components layer so
+   background utilities (bg-mineral, bg-night) can still override it. */
+@layer components {
+  .surface-dark {
+    background-color: var(--kx-forest);
+    color: var(--kx-porcelain);
+  }
+  .surface-dark :where(h1, h2, h3, h4) {
+    color: var(--kx-porcelain);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(1240px, 100% - 40px);
+    margin-inline: auto;
+  }
+  .section {
+    padding-block: clamp(64px, 9vw, 120px);
+  }
+
+  /* ---- Typography scale ----
+     Two families only: Lora 500 for headings, Plus Jakarta Sans 400 / 500 / 600 for everything else.
+     Fluid sizes run from 375 px to 1280 px wide. Letter spacing only on uppercase labels (0.16em). */
+
+  /* Logo: Lora 32px / 500 / 4px tracking */
+  .t-logo {
+    @apply font-serif text-[2rem] leading-none font-medium tracking-[4px];
+  }
+  /* Display / hero: Lora 40 → 68px / 1.04 */
+  .t-display,
+  .t-hero {
+    @apply font-serif text-[clamp(2.5rem,1.775rem+3.094vw,4.25rem)] leading-[1.04] font-medium tracking-[-0.01em] text-balance;
+  }
+  /* H1 — page titles: Lora 36 → 52px / 1.08 */
+  .t-h1 {
+    @apply font-serif text-[clamp(2.25rem,1.836rem+1.768vw,3.25rem)] leading-[1.08] font-medium tracking-[-0.01em] text-balance;
+  }
+  /* H2 — section headings: Lora 30 → 44px / 1.12 */
+  .t-h2 {
+    @apply font-serif text-[clamp(1.875rem,1.513rem+1.547vw,2.75rem)] leading-[1.12] font-medium tracking-[-0.005em] text-balance;
+  }
+  .h2 {
+    @apply mb-4 max-w-[22ch] font-serif text-[clamp(1.875rem,1.513rem+1.547vw,2.75rem)] leading-[1.12] font-medium tracking-[-0.005em] text-balance;
+  }
+  /* H3 — card, collection and block titles: Lora 22 → 28px / 1.2 */
+  .t-h3,
+  .t-sub {
+    @apply font-serif text-[clamp(1.375rem,1.219rem+0.663vw,1.75rem)] leading-[1.2] font-medium;
+  }
+  /* H4 — product names in grids, menu titles: Lora 18 → 20px / 1.3 */
+  .t-h4 {
+    @apply font-serif text-[clamp(1.125rem,1.073rem+0.221vw,1.25rem)] leading-[1.3] font-medium;
+  }
+  /* Body large — section introductions: Jakarta 17 → 18px / 1.65 */
+  .t-body-lg {
+    @apply font-sans text-[clamp(1.0625rem,1.037rem+0.11vw,1.125rem)] leading-[1.65] font-normal;
+  }
+  /* Body small: Jakarta 14px / 1.55 */
+  .t-body-sm {
+    @apply font-sans text-sm leading-[1.55] font-normal;
+  }
+  /* Navigation: Jakarta 600 (size set per breakpoint in the header) */
+  .t-nav {
+    @apply font-sans text-base leading-[1.2] font-semibold;
+  }
+  /* Product dimensions: Jakarta 14px / 500 */
+  .t-dim {
+    @apply font-sans text-sm leading-[1.55] font-medium;
+  }
+  /* Product metadata, counts, breadcrumbs: Jakarta 13px / 500 / 1.4 */
+  .t-meta,
+  .t-label {
+    @apply font-sans text-[0.8125rem] leading-[1.4] font-medium;
+  }
+  /* Overline — uppercase labels: Jakarta 600, 0.16em (size 12 → 13px unless set) */
+  .t-overline {
+    @apply font-sans text-[clamp(0.75rem,0.724rem+0.11vw,0.8125rem)] leading-[1.3] font-semibold tracking-[0.16em] uppercase;
+  }
+  /* Caption — notes and disclaimers: Jakarta 12px / 1.5 */
+  .t-caption {
+    @apply font-sans text-xs leading-[1.5] font-normal;
+  }
+  /* Micro label — the smallest text allowed: 11px uppercase badges on images */
+  .t-micro {
+    @apply font-sans text-[0.6875rem] leading-[1.2] font-semibold tracking-[0.16em] uppercase;
+  }
+  .eyebrow {
+    @apply mb-3 inline-flex items-center gap-2.5 font-sans text-[clamp(0.75rem,0.724rem+0.11vw,0.8125rem)] leading-[1.3] font-semibold tracking-[0.16em] text-accent uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-current;
+  }
+  .lead {
+    @apply max-w-[58ch] font-sans text-[clamp(1.0625rem,1.037rem+0.11vw,1.125rem)] leading-[1.65] font-normal text-muted;
+  }
+
+  /* Buttons: Plus Jakarta Sans 15px / 600 / 0.01em — primary is Champagne Gold with Deep Forest text (6.3:1) */
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-[3px] border border-gold bg-gold px-6 py-3.5 font-sans text-[0.9375rem] leading-none font-semibold tracking-[0.01em] text-ink transition duration-300 ease-(--ease-out-soft) hover:border-gold-dark hover:bg-gold-dark disabled:pointer-events-none disabled:opacity-70 disabled:saturate-50;
+  }
+  .btn svg {
+    @apply size-4 transition-transform duration-300 ease-(--ease-out-soft);
+  }
+  .btn:hover svg {
+    @apply translate-x-0.5;
+  }
+  /* Secondary on light: outlined Deep Forest, fills forest on hover */
+  .btn-outline {
+    @apply border-ink/30 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-on-dark;
+  }
+  /* Secondary on dark surfaces / imagery: porcelain outline, fills porcelain on hover */
+  .btn-ghost {
+    @apply border-on-dark/60 bg-transparent text-on-dark hover:border-on-dark hover:bg-on-dark hover:text-ink;
+  }
+  /* Secondary on dark: Mineral Green fill */
+  .btn-mineral {
+    @apply border-mineral bg-mineral text-on-dark hover:border-mineral-light hover:bg-mineral-light hover:text-ink;
+  }
+  .btn-light {
+    @apply border-on-dark bg-on-dark text-ink hover:border-gold hover:bg-gold;
+  }
+  .btn-sm {
+    @apply px-5 py-3 text-sm;
+  }
+
+  /* Text link with animated underline */
+  .link {
+    @apply relative inline-flex items-center gap-1.5 font-semibold text-accent;
+  }
+  .link::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 ease-(--ease-out-soft);
+  }
+  .link:hover::after,
+  .group:hover .link::after {
+    @apply scale-x-100;
+  }
+  .link svg {
+    @apply size-4 transition-transform duration-300;
+  }
+  .link:hover svg,
+  .group:hover .link svg {
+    @apply translate-x-1;
+  }
+
+  .card {
+    @apply rounded-[4px] border border-line bg-surface;
+  }
+  /* Image well: neutral stage behind tile imagery so white and dark tiles both read */
+  .well {
+    @apply bg-well;
+  }
+  .field {
+    @apply w-full rounded-[3px] border border-field bg-surface px-3.5 py-3 font-sans text-base font-normal text-ink transition outline-none placeholder:text-muted/80 hover:border-ink/60 focus:border-mineral focus:ring-4 focus:ring-mineral/15;
+  }
+  /* Product badge / chip — gold family (Matt Decore, "coming soon") */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-[2px] bg-gold-soft px-2.5 py-1 font-sans text-xs font-semibold text-gold-deep;
+  }
+  /* Collection badge for Inky Glossy */
+  .chip-mineral {
+    @apply bg-mineral-soft text-mineral;
+  }
+  /* Collection badge for the Matt collection */
+  .chip-matte {
+    @apply bg-gold-deep text-white;
+  }
+  /* Collection badge for the Glossy Series */
+  .chip-gloss {
+    @apply bg-mineral text-white;
+  }
+  /* Collection badge for Large Format Tiles */
+  .chip-slab {
+    @apply bg-dark text-gold;
+  }
+  /* Collection badge for the 60×60 CM Polished collection */
+  .chip-polish {
+    @apply bg-surface text-gold-deep ring-1 ring-gold/50;
+  }
+  /* Collection badge for the 3D Collection */
+  .chip-stone {
+    @apply bg-well text-ink;
+  }
+  /* Collection badge for the Wooden Series */
+  .chip-wood {
+    @apply bg-wood-soft text-wood-deep;
+  }
+
+  /* Subtle stone-like texture for non-photographic placeholder visuals */
+  .texture {
+    position: relative;
+    isolation: isolate;
+  }
+  .texture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  }
+}
+
+/* Scroll-reveal: pure CSS, only where supported and motion is welcome */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+    /* Pairing studio: wall and floor surfaces slide into place from opposite sides */
+    .surface-in-left,
+    .surface-in-right {
+      animation: linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+    .surface-in-left {
+      animation-name: surfaceInLeft;
+    }
+    .surface-in-right {
+      animation-name: surfaceInRight;
+    }
+  }
+}
+@keyframes surfaceInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+@keyframes surfaceInRight {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+/* Pairing Atelier: scene settles in, highlighted surface glows softly, hotspots breathe */
+@keyframes sceneIn {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+@keyframes hotspotGlow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Shop by colour showroom: outgoing composition fades, incoming cards rise, captions follow */
+@keyframes stageOut {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes stageRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes stageText {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes tileIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+/* Collection explorer: quick-view drawer (side on desktop, bottom sheet on mobile) */
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes drawerOut {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes sheetIn {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheetOut {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+/* Tile format studio: measurement lines draw themselves */
+@keyframes drawX {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes drawY {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes heroProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
